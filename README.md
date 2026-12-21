@@ -1,0 +1,86 @@
+# XBlogApp (MERN)
+
+A blog app with JWT and Google (Firebase) login, posts with images and tags, likes, comments, search, and an admin dashboard.
+
+- `server/`: Express, Mongoose, JWT, bcrypt. Runs on port 5000.
+- `client/`: React (Vite), React Router, Axios. Runs on port 3000.
+- `assessment/`: Crio Cypress tests.
+
+## Run
+
+```bash
+# backend
+cd server
+npm install
+npm start          # http://localhost:5000
+
+# frontend (new terminal)
+cd client
+npm install
+npm start          # http://localhost:3000
+```
+
+### server/.env (copy from `.env.example`; not committed)
+
+| Key | What it is |
+| --- | --- |
+| `PORT` | `5000` |
+| `MONGO_URI` | MongoDB Atlas connection string |
+| `JWT_SECRET` | long random string used to sign tokens |
+| `JWT_EXPIRES_IN` | token lifetime, e.g. `7d` |
+| `CLIENT_URL` | allowed origins, comma-separated (empty = allow all) |
+
+### client/.env (copy from `.env.example`; not committed)
+
+| Key | What it is |
+| --- | --- |
+| `VITE_API_URL` | backend URL, e.g. `http://localhost:5000` |
+| `VITE_FIREBASE_*` | Firebase web app config (Google login) |
+| `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET` | Cloudinary unsigned upload preset (avatars, post images) |
+
+Make a user an admin: `cd server && npm run make-admin -- someone@example.com`
+
+## API
+
+| Method | Path | Auth | Notes |
+| --- | --- | --- | --- |
+| POST | `/api/auth/register` | - | `{ name, email, password, avatar }` → 201 `{ token, user }` |
+| POST | `/api/auth/login` | - | `{ email, password }` → `{ token, user }` |
+| POST | `/api/auth/google-login` | - | `{ name, email, avatar }`; creates the user if new |
+| GET | `/api/users/me` | user | profile + `postCount` |
+| PUT | `/api/users/me` | user | `{ name, avatar }` |
+| GET | `/api/users/me/posts` | user | own posts |
+| GET | `/api/users/:id` | - | profile + `postCount` |
+| GET | `/api/users` | admin | all users |
+| GET | `/api/posts?search=&tags=a,b` | optional | search title/content, filter tags |
+| POST | `/api/posts` | user | `{ title, content, image, tags }` → 201 |
+| GET | `/api/posts/:id` | optional | includes `likedByCurrentUser` |
+| PUT | `/api/posts/:id` | owner/admin | |
+| DELETE | `/api/posts/:id` | owner/admin | also deletes its comments |
+| POST | `/api/posts/:id/like` | user | toggles; `{ message, totalLikes, likedByCurrentUser }` |
+| GET | `/api/posts/:id/comments` | - | |
+| POST | `/api/posts/:id/comments` | user | `{ text }` → 201 |
+| DELETE | `/api/comments/:id` | author/admin | |
+
+## How it works
+
+- Passwords are hashed with bcrypt in a Mongoose `pre('save')` hook; login returns a JWT that the client keeps in `localStorage` and sends as `Authorization: Bearer <token>`.
+- `protect` blocks requests without a valid token; `optionalAuth` reads it when present so public post lists can still return `likedByCurrentUser`; `authorize('admin')` guards admin routes.
+- Likes are an array of user ids on the post, toggled with `$addToSet` / `$pull`.
+- Images are uploaded from the browser straight to Cloudinary; only the returned URL is saved in MongoDB.
+- Missing Firebase or Cloudinary keys do not break the app: the Google buttons show "Google login is not configured yet." and image inputs are disabled with a note.
+
+## Tests
+
+```bash
+cd assessment
+npm install
+npx cypress run --spec "cypress/e2e/backend.cy.js"   # comment out baseUrl in cypress.config.js
+npx cypress run --spec "cypress/e2e/frontend.cy.js"  # baseUrl uncommented
+npx cypress run --spec "cypress/e2e/spec.cy.js"
+```
+
+## Deploy
+
+- Backend on Render: root directory `server`, build `npm install`, start `npm start`, same env vars as `server/.env`.
+- Frontend on Vercel: root directory `client`, framework Vite, set `VITE_API_URL` to the Render URL. `vercel.json` rewrites all paths to `index.html`.
