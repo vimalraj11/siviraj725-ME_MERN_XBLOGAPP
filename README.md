@@ -8,6 +8,8 @@ A blog app with JWT and Google (Firebase) login, posts with images and tags, lik
 
 ## Run
 
+Needs Node 20 or newer (tested on 20.17 and 24).
+
 ```bash
 # backend
 cd server
@@ -25,8 +27,8 @@ npm start          # http://localhost:3000
 | Key | What it is |
 | --- | --- |
 | `PORT` | `5000` |
-| `MONGO_URI` | MongoDB Atlas connection string |
-| `JWT_SECRET` | long random string used to sign tokens |
+| `MONGO_URI` | MongoDB Atlas connection string (if unset, local `mongodb://127.0.0.1:27017/xblogapp` is tried) |
+| `JWT_SECRET` | long random string used to sign tokens (if unset, a random one is used for that run) |
 | `JWT_EXPIRES_IN` | token lifetime, e.g. `7d` |
 | `CLIENT_URL` | allowed origins, comma-separated (empty = allow all) |
 
