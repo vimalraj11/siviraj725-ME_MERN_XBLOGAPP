@@ -4,8 +4,10 @@ import Loader from '../components/Loader.jsx'
 import TagList from '../components/TagList.jsx'
 import { deletePost, fetchMyPosts } from '../services/api.js'
 import { errorMessage, formatDate } from '../utils/helpers.js'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 export default function Dashboard() {
+  useDocumentTitle('My Posts')
   const navigate = useNavigate()
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)

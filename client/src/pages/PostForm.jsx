@@ -5,6 +5,7 @@ import ImagePicker from '../components/ImagePicker.jsx'
 import Loader from '../components/Loader.jsx'
 import { createPost, fetchPost, updatePost } from '../services/api.js'
 import { errorMessage, toTags } from '../utils/helpers.js'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 const EMPTY = { title: '', content: '', tags: '', image: '' }
 
@@ -12,6 +13,7 @@ const EMPTY = { title: '', content: '', tags: '', image: '' }
 export default function PostForm() {
   const { id } = useParams()
   const isEdit = Boolean(id)
+  useDocumentTitle(isEdit ? 'Edit Post' : 'Create Post')
   const { user, isAdmin } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState(EMPTY)

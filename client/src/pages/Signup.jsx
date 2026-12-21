@@ -5,8 +5,10 @@ import GoogleButton from '../components/GoogleButton.jsx'
 import ImagePicker from '../components/ImagePicker.jsx'
 import { isUploadConfigured } from '../services/upload.js'
 import { errorMessage } from '../utils/helpers.js'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 export default function Signup() {
+  useDocumentTitle('Signup')
   const { register } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState({ name: '', email: '', password: '', avatar: '' })

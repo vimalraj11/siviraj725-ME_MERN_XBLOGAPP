@@ -62,6 +62,24 @@ Make a user an admin: `cd server && npm run make-admin -- someone@example.com`
 | POST | `/api/posts/:id/comments` | user | `{ text }` → 201 |
 | DELETE | `/api/comments/:id` | author/admin | |
 
+## Using the app
+
+1. **Signup** with name, email and password (or **Sign Up with Google**). You are logged in straight away.
+2. **Home** lists every post. Type in **Search by keyword...** to match titles and content, or in **Filter by tags (comma-separated)**; clicking a tag on a card filters by it.
+3. **Dashboard** shows **My Posts**. Use **+ Create Post** to write one (title, content, tags, optional image), and **View / Edit / Delete** on each post.
+4. Open a post to **Like** it (click again to unlike) and to add or delete your comments.
+5. **Profile** shows your details and **Total Posts**; **Edit Profile** changes your name and avatar.
+6. Admins also see **Admin** in the navbar: totals for posts, users, likes and comments, and a table of all posts they can delete. Admins can delete any post or comment from Home and the post page too.
+
+## Security
+
+- Passwords are hashed with bcrypt and never returned by the API.
+- JWT on every private route; owner-or-admin checks on post and comment edits and deletes; `authorize('admin')` on admin routes.
+- Auth inputs must be strings (blocks `{ "$gt": "" }` style query injection); search text is regex-escaped.
+- `helmet` security headers, a rate limit of 100 requests per 15 minutes on `/api/auth`, a 1 MB JSON body limit.
+- Server errors are logged with the request path; clients only get a generic message.
+- All secrets live in `.env` files, which are not committed.
+
 ## How it works
 
 - Passwords are hashed with bcrypt in a Mongoose `pre('save')` hook; login returns a JWT that the client keeps in `localStorage` and sends as `Authorization: Bearer <token>`.

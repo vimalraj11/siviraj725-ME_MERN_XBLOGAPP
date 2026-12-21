@@ -6,6 +6,7 @@ import Loader from '../components/Loader.jsx'
 import TagList from '../components/TagList.jsx'
 import { deletePost, fetchPost, toggleLike } from '../services/api.js'
 import { avatarOf, errorMessage, formatDate } from '../utils/helpers.js'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 export default function PostDetails() {
   const { id } = useParams()
@@ -14,6 +15,7 @@ export default function PostDetails() {
   const [post, setPost] = useState(null)
   const [error, setError] = useState('')
   const [liking, setLiking] = useState(false)
+  useDocumentTitle(post?.title || 'Post')
 
   useEffect(() => {
     setPost(null)

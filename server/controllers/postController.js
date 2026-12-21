@@ -2,7 +2,7 @@ import Post from '../models/Post.js'
 import Comment from '../models/Comment.js'
 import ApiError from '../utils/ApiError.js'
 import { isOwnerOrAdmin } from '../middleware/role.js'
-import { escapeRegex, parseTags, withLikeState } from '../utils/helpers.js'
+import { escapeRegex, parseTags, str, withLikeState } from '../utils/helpers.js'
 
 const findPost = async (id) => {
   const post = await Post.findById(id)
@@ -12,11 +12,12 @@ const findPost = async (id) => {
 
 // GET /api/posts?search=react&tags=frontend,js
 export const getPosts = async (req, res) => {
-  const { search, tags } = req.query
+  const search = str(req.query.search)
+  const { tags } = req.query
   const filter = {}
 
-  if (search && search.trim()) {
-    const regex = new RegExp(escapeRegex(search.trim()), 'i')
+  if (search) {
+    const regex = new RegExp(escapeRegex(search), 'i')
     filter.$or = [{ title: regex }, { content: regex }]
   }
   const tagList = parseTags(tags)

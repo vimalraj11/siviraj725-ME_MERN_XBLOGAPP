@@ -3,8 +3,10 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import GoogleButton from '../components/GoogleButton.jsx'
 import { errorMessage } from '../utils/helpers.js'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 export default function Login() {
+  useDocumentTitle('Login')
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

@@ -34,3 +34,6 @@ export const withLikeState = (post, user) => {
     likedByCurrentUser: user ? likes.some((id) => String(id) === String(user._id)) : false,
   }
 }
+
+/** Trimmed string, or '' for anything that is not a string. */
+export const str = (value) => (typeof value === 'string' ? value.trim() : '')

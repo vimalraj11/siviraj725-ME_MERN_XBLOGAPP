@@ -5,8 +5,10 @@ import Loader from '../components/Loader.jsx'
 import { fetchMe, updateMe } from '../services/api.js'
 import { isUploadConfigured } from '../services/upload.js'
 import { avatarOf, errorMessage, formatDate } from '../utils/helpers.js'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 export default function Profile() {
+  useDocumentTitle('Profile')
   const { updateUser } = useAuth()
   const [profile, setProfile] = useState(null)
   const [editing, setEditing] = useState(false)

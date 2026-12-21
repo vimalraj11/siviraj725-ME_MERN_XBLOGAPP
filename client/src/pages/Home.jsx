@@ -5,8 +5,10 @@ import Loader from '../components/Loader.jsx'
 import useDebounce from '../hooks/useDebounce.js'
 import { deletePost, fetchPosts } from '../services/api.js'
 import { errorMessage, toTags } from '../utils/helpers.js'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 export default function Home() {
+  useDocumentTitle('Explore Posts')
   const { isAdmin } = useAuth()
   const [posts, setPosts] = useState([])
   const [search, setSearch] = useState('')
@@ -49,12 +51,14 @@ export default function Home() {
         <div className="filters">
           <input
             name="search"
+            aria-label="Search posts"
             placeholder="Search by keyword..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
           <input
             name="tags"
+            aria-label="Filter by tags"
             placeholder="Filter by tags (comma-separated)"
             value={tags}
             onChange={(e) => setTags(e.target.value)}

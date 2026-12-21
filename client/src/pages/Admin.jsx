@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import Loader from '../components/Loader.jsx'
 import { deletePost, fetchPosts, fetchUsers } from '../services/api.js'
 import { errorMessage, formatDate } from '../utils/helpers.js'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 export default function Admin() {
+  useDocumentTitle('Admin Dashboard')
   const [posts, setPosts] = useState([])
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)

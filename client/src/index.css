@@ -817,3 +817,17 @@ button.tag {
     font-size: 26px;
   }
 }
+
+/* Keyboard users need to see where focus is */
+a:focus-visible,
+button:focus-visible,
+input[type='file']:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}
