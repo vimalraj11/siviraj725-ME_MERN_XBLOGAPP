@@ -82,5 +82,8 @@ npx cypress run --spec "cypress/e2e/spec.cy.js"
 
 ## Deploy
 
+- Frontend (Vercel): https://siviraj725-me-mern-xblogapp.vercel.app
+- Backend (Render): https://xblogapp-api.onrender.com (free tier sleeps when idle; the first request can take ~50s)
+
 - Backend on Render: root directory `server`, build `npm install`, start `npm start`, same env vars as `server/.env`.
 - Frontend on Vercel: root directory `client`, framework Vite, set `VITE_API_URL` to the Render URL. `vercel.json` rewrites all paths to `index.html`.
